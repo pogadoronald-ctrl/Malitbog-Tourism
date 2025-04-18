@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./public:/app/public
+    ports:
+      - "8080:8080"
+    networks:
+      - tourism-network
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["npm", "start"]
+    volumes:
+      - .:/app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongo
+    networks:
+      - tourism-network
+
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - tourism-network
+
+networks:
+  tourism-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
+    driver: local
