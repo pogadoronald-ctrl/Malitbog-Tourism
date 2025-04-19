@@ -10,7 +10,7 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // MongoDB connection URI and options
-const uri = 'mongodb://mongo:27017';  // 'mongo' is the service name from docker-compose.yml
+const uri = 'mongodb://mongo:27017';  
 const client = new MongoClient(uri);
 
 async function run() {
