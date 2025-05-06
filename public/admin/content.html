@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Malitbog Tourism - Admin</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        #map {
+        height: 300px;
+        margin-top: 10px;
+        border-radius: 10px;
+        }
+    </style>
+    </head>
+    <body>
+    <div class="page">
+        <div class="navBar">
+        <h1 class="title">Malitbog Tourism Website - [Role]</h1>
+
+        <div class="nav-section">
+            <a href="index.html" class="nav-link"><i class="bi bi-house-fill"></i> Overview</a>
+        </div>
+
+        <div class="nav-section">
+            <h5>Site Management</h5>
+            <a href="content.html"><i class="bi bi-database"></i> Content</a>
+            <a href="socialMedia.html"><i class="bi bi-globe"></i> Social Links</a>
+            <a href="feedback.html"><i class="bi bi-megaphone-fill"></i>
+                Feedback
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <h5>Account Management</h5>
+            <a href="users.html"><i class="bi bi-person-circle"></i> Users</a>
+        </div>
+
+        <div class="nav-section">
+            <a href="settings.html"><i class="bi bi-gear"></i> Settings</a>
+        </div>
+        </div>
+
+        <div class="main-content">
+        <h2>Content</h2>
+        <div class="category-toggles">
+            <button class="category-btn" data-target="arts">Arts & Products</button>
+            <button class="category-btn" data-target="attractions">Attractions</button>
+            <button class="category-btn" data-target="accommodations">Accommodations</button>
+            <button class="category-btn" data-target="festivals">Festivals</button>
+            <button class="category-btn" data-target="food">Food & Beverages</button>
+            <button class="category-btn" data-target="articles">Articles</button>
+        </div>
+
+        <div class="category-content" id="arts">
+            <h3>Arts & Products</h3>
+
+            <form id="content-form">
+                
+                <textarea id="itemName" name="ItemName" rows="2" placeholder="Item Name" required></textarea>
+                <textarea id="description" name="description" rown="4" placeholder="Enter text here..." required></textarea>
+                <div class="visual"> 
+                    <h5>Choose Background Image</h5>
+                    <input type="file" id="bg-image" name="image" accept="image/*" required>
+                    <h5>Choose Images & Videos to be Uploaded</h5>
+                    <input type="file" id="img&vids" name="img&vids" accept="image/*, video/*" multiple required>
+                </div>  
+            <!-- Location Picker -->
+                
+                <div id="map"></div>
+
+                <div class="form-field">
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" name="address" >
+                </div>
+
+            </form>
+
+            <div class="submit-content">
+                <button type="submit">Add Item</button>
+            </div>
+        
+
+            <table class="content-table">
+            <thead>
+                <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Image</th>
+                <th>Address</th>
+                <th>Date Created</th>
+                <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                <td>1</td>
+                <td>Handcrafted Baskets</td>
+                <td>Beautifully woven baskets from native materials.</td>
+                <td><img src="img/placeholder.jpg" alt="Basket" class="content-img"></td>
+                <td>sample</td>
+                <td>2025-04-20</td>
+                <td>
+                    <div class="content-actions"> 
+                        <button class="btn-edit"><i class="bi bi-pencil-square"></i> Edit</button>
+                        <button class="btn-delete"><i class="bi bi-trash"></i> Delete</button>
+                    </div>
+                </td>
+                </tr>
+                <tr>
+                <td>2</td>
+                <td>Wood Carvings</td>
+                <td>Intricate woodwork showcasing local culture.</td>
+                <td><img src="img/placeholder.jpg" alt="Wood Carving" class="content-img"></td>
+                <td>sample</td>
+                <td>2025-04-19</td>
+                <td>
+                    <div class="content-actions"> 
+                        <button class="btn-edit"><i class="bi bi-pencil-square"></i> Edit</button>
+                        <button class="btn-delete"><i class="bi bi-trash"></i> Delete</button>
+                    </div>
+                </td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        const defaultPosition = [8.534167, 124.887546]; 
+
+        const map = L.map('map').setView(defaultPosition, 14);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        const marker = L.marker(defaultPosition, { draggable: true }).addTo(map);
+
+        function fetchAddress(lat, lng) {
+            fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("address").value = data.display_name || "Address not found";
+                })
+                .catch(err => {
+                    console.error('Error fetching address:', err);
+                    document.getElementById("address").value = "Error fetching address";
+                });
+        }
+    
+        // Set initial address
+        fetchAddress(defaultPosition[0], defaultPosition[1]);
+    
+        marker.on('dragend', function () {
+            const pos = marker.getLatLng();
+            fetchAddress(pos.lat, pos.lng);
+        });
+    </script>
+</body>
+</html>
