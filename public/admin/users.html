@@ -63,7 +63,7 @@
             </div>
 
             <div class="addFormPopup" id="addForm">
-                <form id="userForm">
+                <form id="user-form">
                     <h3>Personal Details</h3>
 
                     <input type="text" id="fname" name="fname" placeholder="First Name" required>
@@ -71,9 +71,11 @@
                     <input type="text" id="userID" name="userID" placeholder="UserID" required>
                     <input type="password" id="password" name="password" type="password" placeholder="Password" required>
                     <input type="password" id="confirm-password" name="confirm-password" type="password" placeholder="Confirm Password" required>
+                    
+                    <h5>Select Role</h5>
 
                     <select id="userRole" name="userRole" class="role-dropdown" required>
-                        <option value="" disabled selected>Select Role</option>
+                        <option value="" disabled selected>Select</option>
                         <option value="Admin">Admin</option>
                         <option value="Content Manager">Content Manager</option>
                     </select>
@@ -86,8 +88,8 @@
                     </div>
 
                     <div class="action-buttons"> 
-                        <button type="button" onclick="closeForm()">Cancel</button>
-                        <button type="submit">Confirm</button>
+                        <button class="btn-cancel" onclick="closeForm()">Cancel</button>
+                        <button class="btn-confirm">Confirm</button>
                     </div>
                 </form>
             </div>

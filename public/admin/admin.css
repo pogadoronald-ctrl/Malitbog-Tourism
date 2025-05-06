@@ -290,19 +290,24 @@ body {
     gap: 5px;
 }
 
-.btn-edit {
+/*buttons*/
+.btn-edit,
+.btn-confirm {
     background-color: #0cb1a0;
 }
 
-.btn-delete {
+.btn-delete,
+.btn-cancel {
     background-color: #e74c3c;
 }
 
-.btn-edit:hover {
+.btn-edit:hover,
+.btn-confirm:hover {
     background-color: #0a9083;
 }
 
-.btn-delete:hover {
+.btn-delete:hover,
+.btn-cancel:hover {
     background-color: #c0392b;
 }
 
@@ -495,7 +500,6 @@ body {
 }
 
 .btn-logout {
-    background-color: #ff4b5c; 
     color: white;
     border: none;
     padding: 10px 20px;
@@ -504,6 +508,10 @@ body {
     cursor: pointer;
     transition: background-color 0.3s;
     font-size: 16px;
+}
+
+.btn-logout{
+    background-color: #ff4b5c; 
 }
 
 .btn-logout:hover {
@@ -569,8 +577,6 @@ body {
     border-radius: 5px;
 }
 
-
-
 .radio-group {
     margin-top: 5px;
     margin-bottom: 20px;
@@ -578,6 +584,9 @@ body {
 
 .radio-group label {
     margin-right: 10px;
+}
+.action-buttons{
+    display: flex;
 }
 
 .action-buttons button {
@@ -588,24 +597,6 @@ body {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-}
-
-.action-buttons button[type="submit"] {
-    background-color: #28a745;
-    color: white;
-}
-
-.action-buttons button[type="submit"]:hover {
-    background-color: #218838;
-}
-
-.action-buttons button[type="button"] {
-    background-color: #dc3545;
-    color: white;
-}
-
-.action-buttons button[type="button"]:hover {
-    background-color: #c82333;
 }
 
 
