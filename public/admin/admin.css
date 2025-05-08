@@ -292,22 +292,26 @@ body {
 
 /*buttons*/
 .btn-edit,
-.btn-confirm {
-    background-color: #0cb1a0;
+.btn-confirm,
+.bi-pencil-square {
+    background-color: #0CB1A0;
 }
 
 .btn-delete,
-.btn-cancel {
+.btn-cancel,
+.bi-trash {
     background-color: #e74c3c;
 }
 
 .btn-edit:hover,
-.btn-confirm:hover {
+.btn-confirm:hover,
+.bi-pencil-square:hover {
     background-color: #0a9083;
 }
 
 .btn-delete:hover,
-.btn-cancel:hover {
+.btn-cancel:hover,
+.bi-trash:hover {
     background-color: #c0392b;
 }
 
@@ -357,90 +361,6 @@ body {
     border-bottom: none;
 }
 
-  /* Feedback Section */
-.feedback-list {
-    width: 100%;
-    margin-top: 20px;
-    background-color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-    overflow: hidden;
-}
-
-.feedback-list table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.feedback-list th,
-.feedback-list td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-
-.feedback-list th {
-    background-color: #0CB1A0;
-    color: white;
-    font-size: 16px;
-}
-
-.feedback-list td {
-    font-size: 14px;
-}
-
-.feedback-list tr:nth-child(even) {
-    background-color: #f9f9f9;
-}
-
-.feedback-list button {
-    padding: 8px 12px;
-    border: none;
-    background-color: #0CB1A0;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.feedback-list button:hover {
-    background-color: #0A9083;
-}
-
-/* Styling for Category Column */
-.feedback-list td.category {
-    color: #777;
-    font-style: italic;
-    font-size: 14px;
-}
-
-/* Styling for 'Mark as Read' Button */
-.btn-mark-read {
-    padding: 8px 12px;
-    background-color: #0CB1A0;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.btn-mark-read:hover {
-    background-color: #0A9083;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .feedback-list table {
-        font-size: 12px;
-    }
-
-    .feedback-list th,
-    .feedback-list td {
-        padding: 10px;
-    }
-}
 
 
 
@@ -599,4 +519,6 @@ body {
     cursor: pointer;
 }
 
-
+.feedback-list{
+    font-family: 'Poppins', sans-serif;
+}
