@@ -15,7 +15,7 @@ body {
 
 .navBar {
     height: 100vh;
-    width: 240px;
+    width: 350px;
     background-color: #0CB1A0;
     display: flex;
     flex-direction: column;
@@ -29,27 +29,41 @@ body {
 .title {
     color: black;
     font-size: 24px;
-    margin-bottom: 30px;
+    text-align: center;
+    margin-right: 10px;
+    margin-left: 10px;
 }
+
+hr.divider {
+    all: unset;
+    display: block;
+    height: 1.5px;
+    background-color: gray;
+    margin: 0px 0px 30px;
+    align-self: center;
+    width: 250px;
+}
+
 
 .nav-section {
     margin-bottom: 20px;
+    margin-left: 30px;
 }
 
 .nav-section h5 {
     color: black;
     margin-bottom: 10px;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 18px;
 }
 
 .navBar a {
     color: white;
-    padding: 10px 15px;
+    padding: 10px 25px 10px 15px;
     text-decoration: none;
     display: block;
     border-radius: 5px;
-    font-size: 14px;
+    font-size: 16px;
     transition: background-color 0.3s;
 }
 
@@ -64,9 +78,9 @@ body {
 }
 
 .main-content {
-    margin-left: 260px; 
+    margin-left: 350px; 
     padding: 40px;
-    width: calc(100% - 260px);
+    width: calc(100% - 350px);
 }
 
 .overview h2 {
