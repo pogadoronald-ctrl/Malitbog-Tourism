@@ -139,57 +139,13 @@ hr.divider {
     background-color: #0A9083;
 }
 
-#content-form{
-    display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    min-height: 350px;
-}
 
-#content-form input {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-family: 'Poppins', sans-serif;
-}
 
-#content-form textarea {
-    padding: 10px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    resize: vertical;
-}   
-
-#content-form textarea#itemName {
-    width: 200px;
-    min-height: 25px;
-    max-height: 150px;
-}
-
-#content-form textarea#description{       
-    width: 925px;
-    min-height: 150px;
-    max-height: 700px;
-}
-
-#content-form input[type="file"] {
-    padding: 8px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    width: 100%;
-    max-width: 200px; 
-    max-height: 50px;
-}
 
 #map {
-    height: 300px;
+    height: 200px;
     margin-top: 10px;
     border-radius: 10px;
-    z-index: 1;
     position: relative;
     width: 500px;
 }
@@ -392,17 +348,17 @@ hr.divider {
     color: #0CB1A0;
 }
 
-#changeUserIDForm .form-group, #changePasswordForm .form-group {
+#change-userID-form .form-group, #change-password-form .form-group {
     margin-bottom: 15px;
 }
 
-#changeUserIDForm label, #changePasswordForm label {
+#change-userID-form label, #change-password-form  label {
     display: block;
     margin-bottom: 5px;
     font-weight: 600;
 }
 
-#changeUserIDForm input, #changePasswordForm input {
+#change-userID-form input, #change-password-form  input {
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
@@ -476,7 +432,8 @@ hr.divider {
 }
 
 /*add form */
-.addFormPopup {
+.add-form-popup,
+#confirm-popup {
     position: fixed;
     z-index: 999;
     inset: 0; 
@@ -486,7 +443,8 @@ hr.divider {
     align-items: center;
 }
 
-.addFormPopup form {
+.add-form-popup form,
+#confirm-popup form {
     background-color: #fff;
     padding: 30px 20px;
     border-radius: 10px;
@@ -496,20 +454,94 @@ hr.divider {
     flex-direction: column;
 }
 
-.addFormPopup h3,
-.addFormPopup h5{
+.add-form-popup h3,
+.add-form-popup h5,
+.add-form-popup h4{
     margin-top: 0;
     margin-bottom: 5px;
 }
-.addFormPopup input[type="text"],
-.addFormPopup input[type="password"],
-.addFormPopup select {
+.add-form-popup input[type="text"],
+.add-form-popup input[type="password"],
+.add-form-popup select {
     width: 100%;
     padding: 10px;
     margin-bottom: 12px;
     border: 1px solid #ccc;
     border-radius: 5px;
 }
+
+/*content popup*/
+#content-form form {
+    width: 1000px;
+    height: 800px;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+}
+
+.add-form-popup textarea[type="text"]{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    min-height: 550px;
+    max-height: 550px;
+    min-width: 100%;
+    max-width: 100%;
+    overflow-y: scroll;
+}
+
+.add-form-popup .details,
+.add-form-popup .visual{
+    margin-bottom: 20px;
+}
+
+.add-form-popup .visual{
+    width: 75%;
+}
+
+.add-form-popup .vr {
+    width: 1px;
+    height: 300px; 
+    background-color: gray; 
+    margin: 0 15px; 
+}
+
+.form-flex-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+#content-form .action-buttons {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#content-form .action-buttons button{
+    width: 150px;
+    padding: 14px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+
+}
+#confirm-popup h4 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#confirm-popup .action-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+
+
+
+
+
 
 .radio-group {
     margin-top: 5px;

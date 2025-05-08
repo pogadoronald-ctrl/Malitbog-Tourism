@@ -63,17 +63,26 @@
                 <button class="add-btn" onclick="openForm()">Add Link</button>
             </div>
 
-            <div class="addFormPopup" id="addForm">
+            <div class="add-form-popup" id="add-form">
                 <form id="user-form">
                     <h3>Contact Information Details</h3>
                     <input type="text" id="name" name="name" placeholder="Item Name" required>
                     <input type="text" id="description" name="description" placeholder="Enter Description or Link" required> 
 
                     <div class="action-buttons"> 
-                        <button class="btn-cancel" onclick="closeForm()">Cancel</button>
-                        <button class="btn-confirm">Add Item</button>
+                        <button class="btn-cancel" onclick="closeForm(event)">Cancel</button>
+                        <button class="btn-confirm" onclick="confirmPopup(event)">Add Item</button>
                     </div>
                     
+                </form>
+            </div>
+
+            <div id="confirm-popup">
+                <form>
+                    <h4>Contact Information Submitted Successfully!</h4>
+                    <div class="action-buttons">
+                        <button class="btn-confirm" onclick="closeConfirm(event)">Back</button>
+                    </div>
                 </form>
             </div>
             
@@ -114,18 +123,33 @@
             
         </div>
     </div>
-</body>
     <script>
         window.addEventListener("load", function () {
-            document.getElementById("addForm").style.display = "none";
+            document.getElementById("add-form").style.display = "none";
+            document.getElementById("confirm-popup").style.display = "none";
         });
 
         function openForm() {
-            document.getElementById("addForm").style.display = "flex";
+            document.getElementById("add-form").style.display = "flex";
         }
         
-        function closeForm() {
-            document.getElementById("addForm").style.display = "none";
+        function closeForm(event) {
+            event.preventDefault();
+            document.getElementById("add-form").style.display = "none";
+        }
+
+        function confirmPopup(event) {
+            event.preventDefault();
+            document.getElementById("add-form").style.display = "none";
+            document.getElementById("confirm-popup").style.display = "flex";
+        }
+    
+        function closeConfirm(event) {
+            event.preventDefault();
+            document.getElementById("confirm-popup").style.display = "none";
+            document.getElementById("add-form").reset();
         }
     </script>
+</body>
+
 </html>

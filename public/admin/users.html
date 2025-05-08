@@ -63,7 +63,7 @@
                 <button class="add-btn" onclick="openForm()">Add User</button>
             </div>
 
-            <div class="addFormPopup" id="addForm">
+            <div class="add-form-popup" id="add-form">
                 <form id="user-form">
                     <h3>Personal Details</h3>
 
@@ -161,15 +161,15 @@
     
     <script>
         window.addEventListener("load", function () {
-            document.getElementById("addForm").style.display = "none";
+            document.getElementById("add-form").style.display = "none";
         });
 
         function openForm() {
-            document.getElementById("addForm").style.display = "flex";
+            document.getElementById("add-form").style.display = "flex";
         }
         
         function closeForm() {
-            document.getElementById("addForm").style.display = "none";
+            document.getElementById("add-form").style.display = "none";
         }
     </script>
 </body>

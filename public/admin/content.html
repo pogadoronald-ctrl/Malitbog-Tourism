@@ -63,7 +63,9 @@
         </div>
 
         <div class="main-content">
+
         <h2>Content</h2>
+
         <div class="category-toggles">
             <button class="category-btn" data-target="arts">Arts & Products</button>
             <button class="category-btn" data-target="attractions">Attractions</button>
@@ -71,35 +73,63 @@
             <button class="category-btn" data-target="festivals">Festivals</button>
             <button class="category-btn" data-target="food">Food & Beverages</button>
             <button class="category-btn" data-target="articles">Articles</button>
+            <button class="category-btn" data-target="culture">Culture</button>
         </div>
 
         <div class="category-content" id="arts">
             <h3>Arts & Products</h3>
 
-            <form id="content-form">
-                
-                <textarea id="itemName" name="ItemName" rows="2" placeholder="Item Name" required></textarea>
-                <textarea id="description" name="description" rown="4" placeholder="Enter text here..." required></textarea>
-                <div class="visual"> 
-                    <h5>Choose Background Image</h5>
-                    <input type="file" id="bg-image" name="image" accept="image/*" required>
-                    <h5>Choose Images & Videos to be Uploaded</h5>
-                    <input type="file" id="img&vids" name="img&vids" accept="image/*, video/*" multiple required>
-                </div>  
-            <!-- Location Picker -->
-                
-                <div id="map"></div>
-
-                <div class="form-field">
-                    <label for="address">Address:</label>
-                    <input type="text" id="address" name="address" >
-                </div>
-
-            </form>
-
-            <div class="submit-content">
-                <button type="submit">Add Item</button>
+            <div class="add-btn-container">
+                <button class="add-btn" onclick="openForm()">Add Link</button>
             </div>
+
+            <div class="add-form-popup" id="content-form" >
+                <form id="user-form"> 
+                
+                    <div class="details"> 
+                        <h3>Details</h3>
+                        <input type="text" id="title" name="title" placeholder="Title" required>
+                        <textarea type="text" id="description" name="description" placeholder="Enter text here..." required></textarea>
+                    </div>
+
+                    <div class="form-flex-row"> 
+
+                        <div class="visual"> 
+                            <h3>Images</h3>
+                            <h5>Choose Background Image</h5>
+                            <input type="file" id="bg-image" name="image" accept="image/*" >
+                            <h5>Choose Images & Videos to be Uploaded</h5>
+                            <input type="file" id="img&vids" name="img&vids" accept="image/*, video/*" >
+                        </div>
+
+                        <div class="vr"></div>
+                    
+                        <div class="location">
+                            <h3>Location</h3>
+                            <input type="text" id="address" name="address" placeholder="Address" >
+                            <div id="map"></div>
+                        </div>
+
+                    </div>
+
+            
+                    <div class="action-buttons">
+                        <button class="btn-cancel" onclick="closeForm(event)">Cancel</button>
+                        <button class="btn-confirm" onclick="confirmForm(event)">Add Item</button>
+                    </div>
+            </form>
+            </div>
+
+            <div id="confirm-popup">
+                <form>
+                    <h4>Form Submitted Successfully!</h4>
+                    <div class="action-buttons">
+                        <button class="btn-confirm" onclick="closeConfirm(event)">Back</button>
+                    </div>
+                </form>
+            </div>
+
+
         
 
             <table class="content-table">
@@ -183,5 +213,34 @@
             fetchAddress(pos.lat, pos.lng);
         });
     </script>
+    <script>
+        window.addEventListener("load", function () {
+            document.getElementById("content-form").style.display = "none";
+            document.getElementById("confirm-popup").style.display = "none";
+        });
+    
+        function openForm() {
+            document.getElementById("content-form").style.display = "flex";
+            form.scrollTop = 0;
+        }
+    
+        function closeForm(event) {
+            event.preventDefault();
+            document.getElementById("content-form").style.display = "none";
+        }
+    
+        function confirmForm(event) {
+            event.preventDefault();
+            document.getElementById("content-form").style.display = "none";
+            document.getElementById("confirm-popup").style.display = "flex";
+        }
+    
+        function closeConfirm(event) {
+            event.preventDefault();
+            document.getElementById("confirm-popup").style.display = "none";
+            document.getElementById("user-form").reset();
+        }
+    </script>
+    
 </body>
 </html>
