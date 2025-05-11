@@ -165,16 +165,6 @@ body {
     margin-left: 10px;
 }
 
-hr.divider {
-    all: unset;
-    display: block;
-    height: 1.5px;
-    background-color: gray;
-    margin: 0px 0px 30px;
-    align-self: center;
-    width: 250px;
-}
-
 
 .nav-section {
     margin-bottom: 20px;
@@ -208,39 +198,21 @@ hr.divider {
     margin-bottom: 50px;
 }
 
+hr {
+    display: block;
+    border: none;
+    height: 1px;
+    background-color: gray;
+    margin: 0px 0px 30px;
+    align-self: center;
+    width: 250px;
+}
+
 .main-content {
     margin-left: 350px; 
     padding: 40px;
     width: calc(100% - 350px);
 }
-
-.overview h2 {
-    font-size: 28px;
-    margin-bottom: 20px;
-}
-
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background-color: white;
-    border-left: 6px solid #0CB1A0;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    font-size: 16px;
-}
-
-.card span {
-    font-size: 22px;
-    font-weight: bold;
-    display: block;
-    margin-top: 8px;
-}
-
 
 /* content.html */
 
@@ -410,7 +382,7 @@ hr.divider {
     z-index: 999;
     inset: 0; 
     background-color: rgba(0, 0, 0, 0.5); 
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
 }

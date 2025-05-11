@@ -20,95 +20,95 @@
             </a>
         </div>
 
-        <div class="navBar">
+        <nav class="navBar">
             <h1 class="title">Malitbog Tourism Website - [Role] Account</h1>
-            <hr class="divider">
+            <hr>
 
-        <div class="nav-section">
-            <a href="admin.html" class="nav-link"><i class="bi bi-house-fill"></i> Overview</a>
-        </div>
+            <div class="nav-section">
+                <a href="admin.html" class="nav-link"><i class="bi bi-house-fill"></i> Overview</a>
+            </div>
 
-        <div class="nav-section">
-            <h5>Site Management</h5>
-            <a href="content.html"><i class="bi bi-database"></i> 
-                Content
-            </a>
-
-            <a href="contacts.html"><i class="bi bi-globe"></i>
-                    Contact Information
+            <div class="nav-section">
+                <h5>Site Management</h5>
+                <a href="content.html"><i class="bi bi-database"></i> 
+                    Content
                 </a>
 
-            <a href="feedback.html"><i class="bi bi-megaphone-fill"></i>
-                Feedback
-            </a>
-        </div>
+                <a href="contacts.html"><i class="bi bi-globe"></i>
+                        Contact Information
+                </a>
 
-        <div class="nav-section">
-            <h5>Account Management</h5>
-            <a href="users.html"><i class="bi bi-person-circle"></i> Users</a>
-        </div>
+                <a href="feedback.html"><i class="bi bi-megaphone-fill"></i>
+                    Feedback
+                </a>
+            </div>
 
-        <div class="nav-section">
-            <a href="settings.html"><i class="bi bi-gear"></i> Settings</a>
-        </div>
-        </div>
+            <div class="nav-section">
+                <h5>Account Management</h5>
+                <a href="users.html"><i class="bi bi-person-circle"></i> Users</a>
+            </div>
+
+            <div class="nav-section">
+                <a href="settings.html"><i class="bi bi-gear"></i> Settings</a>
+            </div>
+        </nav>
 
         <div class="main-content">
 
-        <h2>Content</h2>
+            <h2>Content</h2>
 
-        <div class="category-toggles">
-            <button class="btn category-btn" data-target="arts">Arts & Products</button>
-            <button class="btn category-btn" data-target="attractions">Attractions</button>
-            <button class="btn category-btn" data-target="accommodations">Accommodations</button>
-            <button class="btn category-btn" data-target="festivals">Festivals</button>
-            <button class="btn category-btn" data-target="food">Food & Beverages</button>
-            <button class="btn category-btn" data-target="articles">Articles</button>
-            <button class="btn category-btn" data-target="culture">Culture</button>
-        </div>
-
-        <div class="category-content" id="arts">
-            <h3>Arts & Products</h3>
-
-            <div class="add-btn-container">
-                <button class="btn add-btn" onclick="openForm()">Add Link</button>
+            <div class="category-toggles">
+                <button class="btn category-btn" data-target="arts">Arts & Products</button>
+                <button class="btn category-btn" data-target="attractions">Attractions</button>
+                <button class="btn category-btn" data-target="accommodations">Accommodations</button>
+                <button class="btn category-btn" data-target="festivals">Festivals</button>
+                <button class="btn category-btn" data-target="food">Food & Beverages</button>
+                <button class="btn category-btn" data-target="articles">Articles</button>
+                <button class="btn category-btn" data-target="culture">Culture</button>
             </div>
 
-            <div class="add-form-popup" id="content-form" >
-                <form id="user-form"> 
-                
-                    <div class="details"> 
-                        <h3>Details</h3>
-                        <input type="text" id="title" name="title" placeholder="Title" required>
-                        <textarea type="text" id="description" name="description" placeholder="Enter text here..." required></textarea>
-                    </div>
+            <div class="category-content" id="arts">
+                <h3>Arts & Products</h3>
 
-                    <div class="form-flex-row"> 
+                <div class="add-btn-container">
+                    <button class="btn add-btn" onclick="openForm()">Add Link</button>
+                </div>
 
-                        <div class="visual"> 
-                            <h3>Images</h3>
-                            <h5>Choose Background Image</h5>
-                            <input type="file" id="bg-image" name="image" accept="image/*" >
-                            <h5>Choose Images & Videos to be Uploaded</h5>
-                            <input type="file" id="img&vids" name="img&vids" accept="image/*, video/*" >
-                        </div>
-
-                        <div class="vr"></div>
+                <div class="add-form-popup" id="content-form" >
+                    <form id="user-form"> 
                     
-                        <div class="location">
-                            <h3>Location</h3>
-                            <input type="text" id="address" name="address" placeholder="Address" >
-                            <div id="map"></div>
+                        <div class="details"> 
+                            <h3>Details</h3>
+                            <input type="text" id="title" name="title" placeholder="Title" required>
+                            <textarea type="text" id="description" name="description" placeholder="Enter text here..." required></textarea>
                         </div>
 
-                    </div>
+                        <div class="form-flex-row"> 
 
-            
-                    <div class="action-buttons">
-                        <button class="btn btn-cancel" onclick="closeForm(event)">Cancel</button>
-                        <button class="btn btn-confirm" onclick="confirmForm(event)">Add Item</button>
-                    </div>
-            </form>
+                            <div class="visual"> 
+                                <h3>Images</h3>
+                                <h5>Choose Background Image</h5>
+                                <input type="file" id="bg-image" name="image" accept="image/*" >
+                                <h5>Choose Images & Videos to be Uploaded</h5>
+                                <input type="file" id="img&vids" name="img&vids" accept="image/*, video/*" >
+                            </div>
+
+                            <div class="vr"></div>
+                        
+                            <div class="location">
+                                <h3>Location</h3>
+                                <input type="text" id="address" name="address" placeholder="Address" >
+                                <div id="map"></div>
+                            </div>
+
+                        </div>
+
+                
+                        <div class="action-buttons">
+                            <button class="btn btn-cancel" onclick="closeForm(event)">Cancel</button>
+                            <button class="btn btn-confirm" onclick="confirmForm(event)">Add Item</button>
+                        </div>
+                </form>
             </div>
 
             <div id="confirm-popup">
@@ -120,8 +120,6 @@
                 </form>
             </div>
 
-
-        
 
             <table class="content-table">
             <thead>
@@ -166,7 +164,6 @@
                 </tr>
             </tbody>
             </table>
-        </div>
         </div>
     </div>
 
