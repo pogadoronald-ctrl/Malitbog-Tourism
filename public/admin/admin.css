@@ -9,6 +9,137 @@ body {
     font-family: 'Poppins', sans-serif;
 }
 
+/* buttons */
+/* Shared Button Styles */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    display: inline-flex;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Category Button */
+.category-btn {
+    border-radius: 20px;
+    padding: 10px 15px;
+    margin-right: 10px;
+}
+
+
+
+/* Submit & Form Buttons */
+.submit-content button,
+#userForm button {
+    font-size: 16px;
+    max-width: 125px;
+    max-height: 50px;
+}
+
+
+
+/* Form-specific tweaks */
+#userForm button {
+    border-radius: 20px;
+}
+
+#userForm .btn-edit,
+#userForm .btn-delete {
+    display: inline-block;
+}
+
+#userForm .btn-edit {
+    margin-right: 10px;
+}
+
+/* Edit & Delete Buttons */
+.btn-edit,
+.btn-delete {
+    padding: 5px 10px;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.btn-edit,
+.btn-confirm,
+.bi-pencil-square,
+.btn-save,
+.add-btn,
+.category-btn,
+.submit-content button,
+#userForm button  {
+    background-color: #0CB1A0;
+}
+
+.btn-save:hover,
+.btn-edit:hover,
+.btn-confirm:hover,
+.bi-pencil-square:hover,
+.add-btn:hover,
+.submit-content button:hover,
+#userForm button:hover,
+.category-btn:hover,
+.category-btn.active {
+    background-color: #099181;
+}
+
+.btn-delete,
+.btn-cancel,
+.bi-trash {
+    background-color: #e74c3c;
+}
+
+.btn-delete:hover,
+.btn-cancel:hover,
+.bi-trash:hover {
+    background-color: #c0392b;
+}
+
+
+
+/* Logout Button */
+.logout-btn-container {
+    position: absolute; 
+    top: 20px;          
+    right: 20px;       
+    z-index: 999;
+}
+
+.btn-logout {
+    background-color: #ff4b5c;
+}
+
+.btn-logout:hover {
+    background-color: #ff1e2f;
+}
+
+/* Add Button */
+.add-btn-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+}
+
+.action-buttons button {
+    width: 48%;
+    padding: 10px;
+    margin: 5px 1%;
+    font-size: 16px;
+}
+
 .page {
     display: flex;
 }
@@ -122,25 +253,6 @@ hr.divider {
     margin-bottom: 20px;
 }
 
-.category-btn {
-    padding: 10px 15px;
-    margin-right: 10px;
-    border: none;
-    border-radius: 20px;
-    background-color: #0CB1A0;
-    color: white;
-    cursor: pointer;
-    font-family: 'Poppins', sans-serif;
-    transition: background-color 0.3s;
-}
-
-.category-btn:hover,
-.category-btn.active {
-    background-color: #0A9083;
-}
-
-
-
 
 #map {
     height: 200px;
@@ -156,21 +268,6 @@ hr.divider {
     
 }
 
-.submit-content button, #userForm button {
-    padding: 8px 12px;
-    border: none;
-    background-color: #0CB1A0;
-    border-radius: 6px;
-    cursor: pointer;
-    max-width: 125px;
-    max-height: 50px;
-    font-family: "Poppins", sans-serif;
-}
-
-.submit-content button:hover, #userForm button:hover {
-    background-color: #0A9083;
-}
-
 #userForm input{
     padding: 8px;
     border: 1px solid #ccc;
@@ -184,26 +281,6 @@ hr.divider {
     border-radius: 6px;
     font-family: 'Poppins', sans-serif;
 }
-
-#userForm button{
-    border: none;
-    border-radius: 20px;
-}
-
-#userForm .btn-delete,
-#userForm .btn-edit{
-    display: inline-block;
-}
-
-#userForm .btn-edit{
-    margin-right: 10px;
-}
-#userForm .btn-delete{
-    margin-right: 0;
-}
-
-
-
 
 
 .content-table {
@@ -244,48 +321,6 @@ hr.divider {
     gap: 10px;         
     align-items: center;
 }
-
-
-
-.btn-edit, .btn-delete {
-    padding: 5px 10px;
-    font-size: 14px;
-    border: none;
-    border-radius: 4px;
-    margin-right: 5px;
-    cursor: pointer;
-    color: #fff;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
-
-/*buttons*/
-.btn-edit,
-.btn-confirm,
-.bi-pencil-square {
-    background-color: #0CB1A0;
-}
-
-.btn-delete,
-.btn-cancel,
-.bi-trash {
-    background-color: #e74c3c;
-}
-
-.btn-edit:hover,
-.btn-confirm:hover,
-.bi-pencil-square:hover {
-    background-color: #0a9083;
-}
-
-.btn-delete:hover,
-.btn-cancel:hover,
-.bi-trash:hover {
-    background-color: #c0392b;
-}
-
-
 
 
 /*Overview*/
@@ -366,70 +401,7 @@ hr.divider {
     font-family: 'Poppins', sans-serif;
 }
 
-.btn-save {
-    background-color: #0CB1A0;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-family: 'Poppins', sans-serif;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
 
-.btn-save:hover {
-    background-color: #099181;
-}
-
-/*logout , fixed on every page*/
-.logout-btn-container {
-    position: absolute; 
-    top: 20px;          
-    right: 20px;       
-    z-index: 999;       
-}
-
-.btn-logout {
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-family: 'Poppins', sans-serif;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    font-size: 16px;
-}
-
-.btn-logout{
-    background-color: #ff4b5c; 
-}
-
-.btn-logout:hover {
-    background-color: #ff1e2f; 
-}
-
-/*add button, for adding an instance, fixed on every page */
-.add-btn-container{
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 20px; 
-}
-
-.add-btn{
-    background-color: #0CB1A0; 
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 6px;
-    font-family: 'Poppins', sans-serif;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    font-size: 16px;
-}
-
-.add-btn:hover{
-    background-color: #099181;
-}
 
 /*add form */
 .add-form-popup,
@@ -532,17 +504,6 @@ hr.divider {
     margin-bottom: 20px;
 }
 
-#confirm-popup .action-buttons {
-    display: flex;
-    justify-content: center;
-}
-
-
-
-
-
-
-
 .radio-group {
     margin-top: 5px;
     margin-bottom: 20px;
@@ -551,20 +512,9 @@ hr.divider {
 .radio-group label {
     margin-right: 10px;
 }
-.action-buttons{
-    display: flex;
-}
-
-.action-buttons button {
-    width: 48%;
-    padding: 10px;
-    margin: 5px 1%;
-    font-size: 16px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
 
 .feedback-list{
     font-family: 'Poppins', sans-serif;
 }
+
+
