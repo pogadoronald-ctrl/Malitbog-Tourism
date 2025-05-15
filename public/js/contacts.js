@@ -1,3 +1,4 @@
+// Hide Popups
 window.addEventListener("load", function () {
     document.getElementById("add-form").style.display = "none";
     document.getElementById("confirm-popup").style.display = "none";
@@ -15,18 +16,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let currentContactId = null; 
 
+    //Open popup
     addBtn.addEventListener('click', (e) => {
         e.preventDefault();
         addForm.style.display = "flex";
         currentContactId = null; 
     });
 
+    //Close Popup
     cancelBtn.addEventListener('click', (e) => {
         e.preventDefault();
         addForm.style.display = "none";
         form.reset();
     });
 
+    //Close Popup
     confirmPopupBtn.addEventListener('click', (e) => {
         e.preventDefault();
         confirmPopup.style.display = "none";

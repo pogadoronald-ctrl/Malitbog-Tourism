@@ -1,40 +1,28 @@
-const { ObjectId } = require('mongodb');
+const Contact = require('../models/contactModels');
 
-
+// Create new contact
 exports.createContact = async (req, res) => {
     try {
         const { name, description } = req.body;
 
         if (!name || !description) {
-            console.warn('Missing name or description');
-            return res.status(400).json({ error: 'Name and description are required.' });
+        return res.status(400).json({ error: 'Name and description are required.' });
         }
 
-        const contact = {
-            name,
-            description,
-            createdAt: new Date()
-        };
+        const contact = new Contact({ name, description });
+        await contact.save();
 
-        const result = await req.db.collection('contacts').insertOne(contact);
-
-        if (result && result.insertedId) {
-            console.log('Inserted contact ID:', result.insertedId);
-            res.status(201).json({ message: 'Contact saved!', contactId: result.insertedId });
-        } else {
-            console.error('Failed to insert contact - no insertedId returned');
-            throw new Error('Failed to insert the contact');
-        }
-
+        res.status(201).json({ message: 'Contact saved!', contactId: contact._id });
     } catch (err) {
         console.error('Error saving contact:', err);
         res.status(500).json({ error: 'Server error' });
     }
 };
 
+// Get all contacts
 exports.getContacts = async (req, res) => {
     try {
-        const contacts = await req.db.collection('contacts').find({}).toArray();
+        const contacts = await Contact.find().sort({ createdAt: -1 });
         res.status(200).json(contacts);
     } catch (err) {
         console.error('Error fetching contacts:', err);
@@ -42,53 +30,42 @@ exports.getContacts = async (req, res) => {
     }
 };
 
-
+// Update contact
 exports.updateContact = async (req, res) => {
     const { id } = req.params;
     const { name, description } = req.body;
 
-    if (!ObjectId.isValid(id)) {
-        return res.status(400).json({ error: 'Invalid contact ID' });
-    }  
-
     try {
+        const contact = await Contact.findById(id);
+        if (!contact) {
+        return res.status(404).json({ error: 'Contact not found' });
+    }
 
-        const result = await req.db.collection('contacts').updateOne(
-            { _id: new ObjectId(id) },
-            { $set: { name, description, updatedAt: new Date() } }
-        );
+    contact.name = name || contact.name;
+    contact.description = description || contact.description;
+    contact.updatedAt = new Date();
 
-        if (result.modifiedCount > 0) {
-            res.status(200).json({ message: 'Contact updated!' });
-        } else {
-            res.status(404).json({ error: 'Contact not found or no changes made' });
-        }
+    await contact.save();
+
+    res.status(200).json({ message: 'Contact updated!' });
     } catch (err) {
         console.error('Error updating contact:', err);
         res.status(500).json({ error: 'Failed to update contact' });
     }
 };
 
+// Delete contact
 exports.deleteContact = async (req, res) => {
     const { id } = req.params;
 
-    if (!ObjectId.isValid(id)) {
-        return res.status(400).json({ error: 'Invalid contact ID' });
-    }   
-
     try {
-        const result = await req.db.collection('contacts').deleteOne({ _id: new ObjectId(id) });
-
-        if (result.deletedCount > 0) {
-            res.status(200).json({ message: 'Contact deleted!' });
-        } else {
-            res.status(404).json({ error: 'Contact not found' });
+        const result = await Contact.findByIdAndDelete(id);
+        if (!result) {
+        return res.status(404).json({ error: 'Contact not found' });
         }
+        res.status(200).json({ message: 'Contact deleted!' });
     } catch (err) {
         console.error('Error deleting contact:', err);
         res.status(500).json({ error: 'Failed to delete contact' });
     }
 };
-
-
-

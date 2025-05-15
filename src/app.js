@@ -1,41 +1,29 @@
+require('dotenv').config(); 
+
 const express = require('express');
+const mongoose = require('mongoose');
 const path = require('path');
-const connectDB = require('./models/db');  
-const contactsRoutes = require('./routes/contactsRoutes');
-const contentRoutes = require('./routes/contentRoutes')
+const contentRoutes = require('./routes/contentRoutes');
+const contactRoutes = require('./routes/contactsRoutes')
+const dotenv = require('dotenv');
 
 const app = express();
 
+// Middleware
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '..', 'public'))); 
+app.use(express.urlencoded({ extended: true }));
 
-async function connectToDb() {
-    const client = await connectDB();
-    if (!client) {
-        console.error("Failed to connect to the database");
-        process.exit(1); 
-    }
-    console.log("Connected to MongoDB successfully!");
+// Static files
+app.use(express.static(path.join(__dirname, '../public')));
+app.use('/uploads', express.static(path.join(__dirname, '../public/uploads')));
 
-    const db = client.db('malitbogTourism');
-    
-    app.use((req, res, next) => {
-        console.log('📥 Middleware triggered');
-        req.db = db;
-        next();
-    });
+// Routes
+app.use('/api/contents', contentRoutes);
+app.use('/api/contacts', contactRoutes);
 
-    app.use('/api/contacts', contactsRoutes);
-    app.use('/api/content', contentRoutes)
+// MongoDB connection
+mongoose.connect(process.env.MONGO_URI)
+.then(() => console.log('MongoDB connected'))
+.catch(err => console.error('MongoDB connection error:', err));
 
-    // Static HTML route
-    app.get('/', (req, res) => {
-        res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
-    });
-
-    app.get('/admin', (req, res) => {
-        res.sendFile(path.join(__dirname, '..', 'public', 'admin', 'admin.html'));
-    });
-}
-
-module.exports = { app, connectToDb };
+module.exports = app;

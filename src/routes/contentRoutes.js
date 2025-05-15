@@ -1,8 +1,17 @@
 const express = require('express');
 const router = express.Router();
-const contentControllers = require('../controllers/contentControllers');  
+const contentController = require('../controllers/contentController');
+const upload = require('../multer');
 
-router.post('/', contentControllers.createContent);  
-router.put('/:id', contentControllers.updateContent);  
+// For multiple file uploads in different fields:
+const cpUpload = upload.fields([
+    { name: 'bg-image', maxCount: 1 },
+    { name: 'img-vids', maxCount: 10 }
+]);
+
+router.post('/', cpUpload, contentController.createContent);
+router.get('/', contentController.getAllContents);
+router.put('/:id', cpUpload, contentController.updateContent);
+router.delete('/:id', contentController.deleteContent);
 
 module.exports = router;

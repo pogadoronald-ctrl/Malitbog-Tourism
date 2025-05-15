@@ -103,6 +103,11 @@ body {
     background-color: #c0392b;
 }
 
+.btn-group {
+    display: flex;
+    gap: 8px;
+}
+
 
 
 /* Logout Button */
@@ -225,14 +230,18 @@ hr {
     margin-bottom: 20px;
 }
 
+.location {
+    width: 75%;
+}
 
 #map {
     height: 200px;
+    width: 100%;
     margin-top: 10px;
     border-radius: 10px;
-    position: relative;
-    width: 500px;
 }
+
+
 
 .form-field #address{
     width: 1090px;
@@ -300,6 +309,17 @@ hr {
     align-items: center;
 }
 
+td.bg-image,
+td.img-vids {
+    text-align: center;
+    vertical-align: middle;
+}
+
+td.img-vids img,
+td.img-vids video {
+    display: block; 
+    margin: 5px auto;     /* vertical margin + horizontally center */
+}
 
 /*Overview*/
 .recent-activity-panel {
@@ -445,7 +465,7 @@ hr {
 }
 
 .add-form-popup .visual{
-    width: 75%;
+    width: 25%;
 }
 
 .add-form-popup .vr {
