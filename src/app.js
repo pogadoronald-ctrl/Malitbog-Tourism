@@ -9,19 +9,16 @@ const dotenv = require('dotenv');
 
 const app = express();
 
-// Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Static files
 app.use(express.static(path.join(__dirname, '../public')));
+app.use('/admin', express.static(path.join(__dirname, '../public/admin')));
 app.use('/uploads', express.static(path.join(__dirname, '../public/uploads')));
 
-// Routes
 app.use('/api/contents', contentRoutes);
 app.use('/api/contacts', contactRoutes);
 
-// MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log('MongoDB connected'))
 .catch(err => console.error('MongoDB connection error:', err));

@@ -1,7 +1,8 @@
-const fs = require('fs');
+const fs = require('fs/promises');
 const path = require('path');
 const ContentModel = require('../models/contentModels');
 
+//Create Content
 exports.createContent = async (req, res) => {
     try {
         console.log('req.body:', req.body);
@@ -32,7 +33,7 @@ exports.createContent = async (req, res) => {
     }
 };
 
-
+//Get Content
 exports.getAllContents = async (req, res) => {
     try {
         const contents = await ContentModel.find();
@@ -44,7 +45,7 @@ exports.getAllContents = async (req, res) => {
     }
 };
 
-
+//Update Content
 exports.updateContent = async (req, res) => {
     try {
         const contentId = req.params.id;
@@ -70,6 +71,7 @@ exports.updateContent = async (req, res) => {
     }
 };
 
+//Delete Content
 exports.deleteContent = async (req, res) => {
     try {
         const contentId = req.params.id;
@@ -79,28 +81,33 @@ exports.deleteContent = async (req, res) => {
             return res.status(404).json({ error: 'Content not found' });
         }
 
-        // Delete bgImage file if exists
+        // Delete background image
         if (content.bgImage) {
-            const bgImagePath = path.join(__dirname, '..', 'uploads', content.bgImage);
-            if (fs.existsSync(bgImagePath)) {
-                fs.unlinkSync(bgImagePath);
+            const bgImagePath = path.join(__dirname, '..', '..', 'public', 'uploads', content.bgImage);
+            try {
+                await fs.unlink(bgImagePath);
+                console.log(`Deleted background image: ${bgImagePath}`);
+            } catch (err) {
+                console.warn(`Failed to delete background image: ${bgImagePath}`, err);
             }
         }
 
-        // Delete imgAndVids files if exist
-        if (content.imgAndVids && content.imgAndVids.length > 0) {
-            content.imgAndVids.forEach(file => {
-                const filePath = path.join(__dirname, '..', 'uploads', file);
-                if (fs.existsSync(filePath)) {
-                    fs.unlinkSync(filePath);
+        // Delete images and videos
+        if (Array.isArray(content.imgAndVids)) {
+            for (const file of content.imgAndVids) {
+                const filePath = path.join(__dirname, '..', '..', 'public', 'uploads', file);
+                try {
+                    await fs.unlink(filePath);
+                    console.log(`Deleted file: ${filePath}`);
+                } catch (err) {
+                    console.warn(`Failed to delete file: ${filePath}`, err);
                 }
-            });
+            }
         }
 
-        // Now delete content record from DB
         await ContentModel.findByIdAndDelete(contentId);
 
-        res.status(200).json({ message: 'Content and files deleted successfully' });
+        res.status(200).json({ message: 'Content and associated files deleted successfully' });
     } catch (error) {
         console.error('Error deleting content:', error);
         res.status(500).json({ error: 'Failed to delete content' });
