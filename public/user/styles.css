@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo-section {
+    background-color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-left: 30px;
+    margin-right: 30px;
+}
+
+.navBar-menu {
+    background-color: #0CB1A0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    flex: 1; /* Take remaining space beside logo */
+    height: 100px;
+
+}
+
+.nav-links {
+    display: flex;
+    gap: 60px;
+    margin-left: 50px;
+}
+
+.nav-item {
+    color: white;
+    font-size: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+form input[type="search"] {
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: none;
+    margin-left: 20px;
+}
+
+/* Flex layout to align search + icons */
+.right-content {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* space between search and icons */
+}
+
+/* Remove background and color icons white */
+button.btn {
+    background-color: transparent;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* Space out icons */
+.social-media i {
+    margin-right: 10px;
+}
+
+/* Optional: remove last margin from last icon */
+.social-media i:last-child {
+    margin-right: 0;
+}
+

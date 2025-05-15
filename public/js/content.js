@@ -1,228 +1,181 @@
-window.addEventListener("load", function () {
-    document.getElementById("content-form").style.display = "none";
-    document.getElementById("confirm-popup").style.display = "none";
-    document.getElementById("confirm-delete-popup").style.display = "none";
-});
-
 document.addEventListener('DOMContentLoaded', () => {
-    const addBtn = document.querySelector('.add-btn');
-    const cancelBtn = document.querySelector('.btn-cancel');
-    const confirmPopupBtn = document.querySelector('#btn-confirm-popup');
-    const form = document.getElementById('content-form');
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const categoryContent = document.querySelector('.category-content');
+    if (!categoryContent) return;
+    const categoryTitle = categoryContent.querySelector('.category-title');
 
+    const addBtn = categoryContent.querySelector('.add-btn');
+    const formPopup = categoryContent.querySelector('.add-form-popup');
+    const form = categoryContent.querySelector('#user-form');
+    const cancelBtn = form?.querySelector('.btn-cancel');
+    const mapContainer = categoryContent.querySelector('#map');
+    const title = form?.querySelector('#title');
+    const description = form?.querySelector('#description');
+    const address = form?.querySelector('#address');
+    const bgImage = form?.querySelector('#bg-image');
+    const imgAndVids = form?.querySelector('#img-vids');
+    const tbody = categoryContent.querySelector('.content-table tbody');
+
+    if (!addBtn || !formPopup || !form || !cancelBtn || !mapContainer || !title || !description || !address || !bgImage || !imgAndVids || !tbody) {
+        console.warn("Missing one or more required form elements.");
+        return;
+    }
+
+    let currentCategory = null;
     let currentContentId = null;
+    let map, marker, mapInitialized = false;
 
+    // Show content and load when category is clicked
+    categoryButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            currentCategory = button.getAttribute('data-key'); 
+            if (!currentCategory) {
+            console.warn('Category key is missing.');
+            return;  // Do not proceed if category is invalid
+        }   
+            const displayTitle = button.getAttribute('data-title');      
+
+            categoryContent.style.display = 'block';
+            categoryContent.setAttribute('data-current-category', currentCategory);
+
+            categoryTitle.textContent = displayTitle;                    
+
+            loadContents(encodeURIComponent(currentCategory));           
+        });
+    });
+
+    // Add popup
     addBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        form.style.display = "flex";
+        formPopup.style.display = 'flex';
         initMap();
     });
 
     cancelBtn.addEventListener('click', (e) => {
         e.preventDefault();
-        form.style.display = "none";
+        formPopup.style.display = 'none';
         form.reset();
+        currentContentId = null;
     });
 
-    confirmPopupBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        document.getElementById("confirm-popup").style.display = "none";
-    });
-
+    // Submit
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-
-        const title = document.getElementById('title').value;
-        const description = document.getElementById('description').value;
-        const address = document.getElementById('address').value;
-        const bgImage = document.getElementById('bg-image').files[0];
-        const imgAndVids = document.getElementById('img-vids').files;
-
         const formData = new FormData();
-        formData.append('title', title);
-        formData.append('description', description);
-        formData.append('address', address);
-        if (bgImage) formData.append('bg-image', bgImage);
-        Array.from(imgAndVids).forEach(file => {
+        formData.append('category', currentCategory); 
+        formData.append('title', title.value);
+        formData.append('description', description.value);
+        formData.append('address', address.value);
+        if (bgImage.files[0]) formData.append('bg-image', bgImage.files[0]);
+        Array.from(imgAndVids.files).forEach(file => {
             formData.append('img-vids', file);
         });
 
         const url = currentContentId ? `/api/contents/${currentContentId}` : '/api/contents';
         const method = currentContentId ? 'PUT' : 'POST';
 
-        fetch(url, {
-            method: method,
-            body: formData
-        })
-        .then(response => response.json())
-        .then(data => {
-            console.log('Form submitted successfully:', data);
-            form.style.display = "none"; 
-            document.getElementById("confirm-popup").style.display = "flex"; 
-            currentContentId = null;
-            loadContents();
-        })
-        .catch(error => {
-            console.error('Error submitting form:', error);
-        });
+        fetch(url, { method, body: formData })
+            .then(res => res.json())
+            .then(() => {
+                formPopup.style.display = 'none';
+                form.reset();
+                currentContentId = null;
+                loadContents(currentCategory);
+            });
     });
 
-    const loadContents = () => {
-        fetch('/api/contents')
-        .then(response => response.json())
-        .then(data => {
-            const tbody = document.querySelector('.content-table tbody');
-            tbody.innerHTML = '';
+    function loadContents(category) {
+        fetch(`/api/contents?category=${category}`)
+            .then(res => res.json())
+            .then(data => {
+                tbody.innerHTML = '';
+                if (data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">No content available for this category.</td></tr>`;
+                } else {
+                    data.forEach((content, index) => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${index + 1}</td>
+                            <td>${content.title}</td>
+                            <td>${content.description}</td>
+                            <td>${content.bgImage ? `<img src="/uploads/${content.bgImage}" style="max-width: 80px;" />` : 'No image'}</td>
+                            <td>${renderMedia(content.imgAndVids)}</td>
+                            <td>${content.address}</td>
+                            <td>${new Date(content.createdAt).toLocaleDateString()}</td>
+                            <td>
+                                <button class="btn btn-edit" data-id="${content._id}">Edit</button>
+                                <button class="btn btn-delete" data-id="${content._id}">Delete</button>
+                            </td>
+                        `;
+                        tbody.appendChild(row);
 
-            if (!Array.isArray(data)) {
-                console.error("Expected an array, but got:", data);
-                tbody.innerHTML = '<tr><td colspan="8">Failed to load contents</td></tr>';
-                return;
+                        row.querySelector('.btn-edit').addEventListener('click', () => {
+                            title.value = content.title;
+                            description.value = content.description;
+                            address.value = content.address;
+                            currentContentId = content._id;
+                            formPopup.style.display = 'flex';
+                            initMap();
+                        });
+
+                        row.querySelector('.btn-delete').addEventListener('click', () => {
+                            deleteContent(content._id);
+                        });
+                    });
+                }
+            });
+    }
+
+    function deleteContent(id) {
+        fetch(`/api/contents/${id}`, { method: 'DELETE' })
+            .then(res => res.json())
+            .then(() => loadContents(currentCategory));
+    }
+
+    function renderMedia(files) {
+        if (!files || files.length === 0) return 'No files';
+        return files.map(file => {
+            const ext = file.split('.').pop().toLowerCase();
+            if (['jpg', 'jpeg', 'png'].includes(ext)) {
+                return `<img src="/uploads/${file}" style="max-width: 60px;" />`;
+            } else if (['mp4', 'webm'].includes(ext)) {
+                return `<video src="/uploads/${file}" style="max-width: 80px;" muted></video>`;
+            } else {
+                return `<span>Unsupported</span>`;
             }
+        }).join('');
+    }
 
-            data.forEach((content, index) => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${index + 1}</td>
-                    <td>${content.title}</td>
-                    <td>${content.description}</td>
-                    <td class="bg-image">
-                    ${content.bgImage 
-                        ? `<a href="/uploads/${content.bgImage}" target="_blank" rel="noopener noreferrer">
-                            <img src="/uploads/${content.bgImage}" style="max-width: 100px; max-height: 80px; cursor: pointer;" />
-                        </a>` 
-                        : 'No image'}
-                    </td>
-                    <td class="img-vids">
-                    ${content.imgAndVids && content.imgAndVids.length > 0
-                        ? content.imgAndVids.map(file => {
-                            const ext = file.split('.').pop().toLowerCase();
-                            if (['jpg', 'jpeg', 'png', 'gif'].includes(ext)) {
-                            return `<a href="/uploads/${file}" target="_blank" rel="noopener noreferrer">
-                                        <img src="/uploads/${file}" style="max-width: 80px; max-height: 60px; margin: 2px; cursor: pointer;" />
-                                    </a>`;
-                            } else if (['mp4', 'webm'].includes(ext)) {
-                            return `<a href="/uploads/${file}" target="_blank" rel="noopener noreferrer">
-                                        <video src="/uploads/${file}" style="max-width: 100px; max-height: 80px; margin: 2px; cursor: pointer;" muted></video>
-                                    </a>`;
-                            } else {
-                            return `<span>Unsupported</span>`;
-                            }
-                        }).join('')
-                        : 'No files'}
-                    </td>
-                    <td>${content.address}</td>
-                    <td>${new Date(content.createdAt).toISOString().split('T')[0]}</td>
-                    <td>
-                        <div class="btn-group">
-                            <button class="btn btn-edit" data-id="${content._id}"><i class="bi bi-pencil-square"></i> Edit</button>
-                            <button class="btn btn-delete" data-id="${content._id}"><i class="bi bi-trash"></i> Delete</button>
-                        </div>
-                    </td>
-                `;
-                tbody.appendChild(row);
-            });
+    function initMap() {
+        if (mapInitialized) return;
+        map = L.map(mapContainer).setView([8.534167, 124.887546], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        marker = L.marker([8.534167, 124.887546], { draggable: true }).addTo(map);
+        fetchAddress(8.534167, 124.887546);
 
-            document.querySelectorAll('.btn-edit').forEach(button => {
-                button.addEventListener('click', (e) => {
-                    const contentId = e.currentTarget.getAttribute('data-id');
-                    const content = data.find(c => c._id === contentId);
-                    if (content) {
-                        document.getElementById('title').value = content.title;
-                        document.getElementById('description').value = content.description;
-                        document.getElementById('address').value = content.address;
-                        document.getElementById('bg-image').value = '';
-                        document.getElementById('img-vids').value = '';
-                        form.style.display = "flex";
-                        currentContentId = content._id;
-                    }
-                });
-            });
-
-            document.querySelectorAll('.btn-delete').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    const id = e.currentTarget.getAttribute('data-id');
-                    showDeleteConfirmation(id);
-                });
-            });
-        })
-        .catch(error => {
-            console.error('Error loading content:', error);
+        marker.on('dragend', function () {
+            const pos = marker.getLatLng();
+            fetchAddress(pos.lat, pos.lng);
         });
-    };
 
-    const showDeleteConfirmation = (contentId) => {
-        const confirmDeletePopup = document.getElementById("confirm-delete-popup");
-        confirmDeletePopup.style.display = "flex";
+        map.on('click', function (e) {
+            marker.setLatLng([e.latlng.lat, e.latlng.lng]);
+            fetchAddress(e.latlng.lat, e.latlng.lng);
+        });
 
-        const confirmDeleteBtn = document.getElementById("btn-confirm-delete-popup");
-        confirmDeleteBtn.onclick = () => {
-            deleteContent(contentId);
-            confirmDeletePopup.style.display = "none";
-        };
+        mapInitialized = true;
+        setTimeout(() => map.invalidateSize(), 300);
+    }
 
-        const cancelDeleteBtn = confirmDeletePopup.querySelector('.btn-cancel');
-        cancelDeleteBtn.onclick = () => {
-            confirmDeletePopup.style.display = "none";
-        };
-    };
-
-    const deleteContent = (contentId) => {
-        fetch(`/api/contents/${contentId}`, { method: 'DELETE' })
-        .then(res => {
-            if (!res.ok) throw new Error('Delete failed');
-            return res.json();
-        })
-        .then(() => {
-            loadContents();
-        })
-        .catch(err => console.error('Error deleting content:', err));
-    };
-
-    loadContents();
+    function fetchAddress(lat, lng) {
+        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
+            .then(res => res.json())
+            .then(data => {
+                address.value = data.display_name || "Address not found";
+            });
+    }
 });
 
-let map, marker, mapInitialized = false;
 
-function initMap() {
-    if (mapInitialized) return;
-
-    const defaultPos = [8.534167, 124.887546];
-    map = L.map('map').setView(defaultPos, 14);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(map);
-
-    marker = L.marker(defaultPos, { draggable: true }).addTo(map);
-    fetchAddress(defaultPos[0], defaultPos[1]);
-
-    marker.on('dragend', function () {
-        const pos = marker.getLatLng();
-        fetchAddress(pos.lat, pos.lng);
-    });
-
-    
-    // Add this to make the map clickable:
-    map.on('click', function(e) {
-        const { lat, lng } = e.latlng;
-        marker.setLatLng([lat, lng]);
-        fetchAddress(lat, lng);
-    });
-
-    mapInitialized = true;
-
-    // Ensure map resizes correctly when shown
-    setTimeout(() => map.invalidateSize(), 300);
-}
-
-function fetchAddress(lat, lng) {
-    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
-        .then(res => res.json())
-        .then(data => {
-            document.getElementById("address").value = data.display_name || "Address not found";
-        })
-        .catch(() => {
-            document.getElementById("address").value = "Error fetching address";
-        });
-}

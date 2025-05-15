@@ -318,7 +318,7 @@ td.img-vids {
 td.img-vids img,
 td.img-vids video {
     display: block; 
-    margin: 5px auto;     /* vertical margin + horizontally center */
+    margin: 5px auto;     
 }
 
 /*Overview*/

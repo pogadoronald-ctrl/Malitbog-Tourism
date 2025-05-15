@@ -4,10 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Malitbog Tourism - Admin</title>
-    <link rel="stylesheet" href="admin.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
-    
+    <link rel="stylesheet" href="admin.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 
 </head>
@@ -58,17 +57,17 @@
             <h2>Content</h2>
 
             <div class="category-toggles">
-                <button class="btn category-btn" data-target="arts">Arts & Products</button>
-                <button class="btn category-btn" data-target="attractions">Attractions</button>
-                <button class="btn category-btn" data-target="accommodations">Accommodations</button>
-                <button class="btn category-btn" data-target="festivals">Festivals</button>
-                <button class="btn category-btn" data-target="food">Food & Beverages</button>
-                <button class="btn category-btn" data-target="articles">Articles</button>
-                <button class="btn category-btn" data-target="culture">Culture</button>
+                <button class="btn category-btn" data-key="arts_products" data-title="Arts & Products">Arts & Products</button>
+                <button class="btn category-btn" data-key="attractions" data-title="Attractions">Attractions</button>
+                <button class="btn category-btn" data-key="accommodations" data-title="Accommodations">Accommodations</button>
+                <button class="btn category-btn" data-key="festivals" data-title="Festivals">Festivals</button>
+                <button class="btn category-btn" data-key="food_beverages" data-title="Food & Beverages">Food & Beverages</button>
+                <button class="btn category-btn" data-key="articles" data-title="Articles">Articles</button>
+                <button class="btn category-btn" data-key="culture" data-title="Culture">Culture</button>
             </div>
 
-            <div class="category-content" id="arts">
-                <h3>Arts & Products</h3>
+            <div class="category-content" id="category-content" style="display: none;">
+                <h2 class="category-title"></h2>
 
                 <div class="add-btn-container">
                     <button class="btn add-btn">Add Article</button>
@@ -130,22 +129,22 @@
             </div>
 
 
-            <table class="content-table">
-            <thead>
-                <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Background Image</th>
-                <th>Images & Videos</th>
-                <th>Address</th>
-                <th>Date Created</th>
-                <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody>
-                    <!--Load Content-->
-            </tbody>
+            <table class="content-table">                
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Description/Link</th>
+                        <th>Background Image</th>
+                        <th>Media</th>
+                        <th>Address</th>
+                        <th>Date Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
             </table>
         </div>
     </div>
